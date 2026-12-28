@@ -1,0 +1,23 @@
+{
+  "player": "23 号",
+  "team": "白队",
+  "actions": [
+    {"id": "press", "name": "有人逼上来，把球传给自己人", "say": "先看边上，再传"},
+    {"id": "cover", "name": "队友去抢，我在后面看人", "say": "你去抢，我看人"}
+  ],
+  "matches": [
+    {
+      "date": "2026-01-10", "opponent": "红队", "score": "2:1", "video": "比赛.mp4",
+      "good": {"time": "0:20", "text": "两个人夹过来，抢先一步传给右边。"},
+      "train": {"time": "0:35", "text": "接球前先看一眼身后。"},
+      "ask": "接这个球之前，你知道后面有人吗？",
+      "note": "还有一个进球的时间没有核对。",
+      "events": [
+        {"time": "0:10", "type": "goal", "text": "右路传中，后点打进"},
+        {"time": "0:20", "type": "ball", "text": "两个人夹过来，传给右边队友", "result": "传到了", "action": "press", "ok": true, "best": true},
+        {"time": "0:35", "type": "ball", "text": "球离脚远了，被对手先碰到", "result": "没传到", "action": "press", "ok": false},
+        {"time": "0:42", "type": "defend", "text": "队友上去抢，留在后面看人", "action": "cover", "ok": null}
+      ]
+    }
+  ]
+}
