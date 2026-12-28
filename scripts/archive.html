@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>足球成长档案</title>
+<style>
+:root{--bg:#eef3ef;--card:#fff;--ink:#14231b;--mut:#5c6d63;--line:#d5dfd8;--pitch:#0d5c3d;--our:#0f8a58;--opp:#d2452f;--def:#2a5fb0;--ball:#a86a00;--move:#7a5aa6;--lime:#d8f24a;--num:"DIN Alternate","Avenir Next Condensed","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:3px solid #2a7fff;outline-offset:2px;border-radius:6px}
+header{background:var(--pitch);color:#fff;display:flex;align-items:center;gap:28px;padding:0 24px;height:64px;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0;display:flex;align-items:center;gap:12px;white-space:nowrap}
+header h1 b{font:700 26px/1 var(--num);color:var(--pitch);background:var(--lime);padding:5px 8px 3px;border-radius:4px}
+nav{display:flex;gap:4px;height:100%}nav button{padding:0 16px;height:100%;color:#cfe3d8;border-bottom:4px solid transparent;border-top:4px solid transparent}nav button[aria-selected=true]{color:#fff;font-weight:600;border-bottom-color:var(--lime)}
+main{max-width:1360px;margin:0 auto;padding:20px 24px 60px}
+.two{display:grid;grid-template-columns:268px minmax(0,1fr);gap:24px;align-items:start}
+.list{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding:2px}
+.list h2{font-size:14px;color:var(--mut);margin:16px 0 6px;font-weight:600}.list h2:first-child{margin-top:0}
+.mt{display:grid;grid-template-columns:62px 1fr;gap:10px;width:100%;padding:8px 10px;border-radius:8px;align-items:center}
+.mt:hover{background:#e1eae4}.mt[aria-current=true]{background:var(--card);box-shadow:0 1px 4px #0d5c3d33}
+.mt i{font:700 20px/1 var(--num);font-style:normal;font-variant-numeric:tabular-nums}.mt .w{color:var(--our)}.mt .l{color:var(--opp)}
+.mt span{line-height:1.35}.mt small,.note{color:var(--mut);font-size:13px}
+.off{padding:8px 10px;font-size:13px;color:var(--mut)}
+.head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}.head strong{font:700 46px/1 var(--num)}.head h2{margin:0;font-size:24px}.head span{color:var(--mut)}
+.play{background:#0a120e;border-radius:12px;overflow:hidden}.play video{display:block;width:100%;aspect-ratio:16/9;background:#0a120e;max-height:62vh}
+.cap{color:#e8f0eb;padding:10px 16px 12px;display:flex;gap:14px;align-items:baseline;min-height:50px}.cap b{font:700 18px/1.4 var(--num);color:var(--lime);white-space:nowrap}
+.tl{position:relative;height:64px;margin:16px 8px 4px;}.tl:before{content:"";position:absolute;left:0;right:0;top:31px;height:3px;background:#b8c8be;border-radius:2px}
+.tl button{position:absolute;width:12px;height:12px;margin-left:-6px;top:26px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
+.tl button.g{width:32px;height:22px;margin-left:-16px;border-radius:4px;border:0;color:#fff;font:700 13px/22px var(--num);text-align:center;top:0}.tl button.g.conceded{top:42px}
+.tl button.on{box-shadow:0 0 0 3px var(--ink);z-index:2}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 22px}.rev>*{background:var(--card);border-radius:10px;padding:14px 16px;display:block}
+.rev h3{margin:0 0 4px;font-size:14px;color:var(--c)}.rev p{margin:0;font-size:17px;line-height:1.5}.rev em{font-style:normal;color:var(--mut);font-size:14px;display:block;margin-top:6px}button.r:hover{box-shadow:0 0 0 2px var(--c)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.chips button{padding:4px 14px;border-radius:20px;background:#dfe9e3}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ev{display:grid;grid-template-columns:58px 84px 1fr;gap:12px;width:100%;padding:10px 12px;border-bottom:1px solid var(--line);align-items:baseline;background:var(--card)}
+.ev:hover{background:#f5faf6}.ev.on{background:#eaf7d0}.ev b{font:700 17px/1.4 var(--num);font-variant-numeric:tabular-nums}.ev u{text-decoration:none;color:var(--c);font-weight:600;font-size:14px}.ev small{color:var(--mut);display:block;font-size:14px}
+.goal{--c:var(--our)}.conceded{--c:var(--opp)}.defend{--c:var(--def)}.ball{--c:var(--ball)}.move{--c:var(--move)}
+.act{background:var(--card);border-radius:12px;padding:20px 24px;margin-bottom:18px}.act h2{margin:0;font-size:22px}.act>p{margin:2px 0 14px;color:var(--mut)}
+.row{display:grid;grid-template-columns:60px 74px 1fr;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.row b{font:700 24px/1 var(--num)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}.dots button{width:30px;height:30px;border-radius:50%;font-size:15px;line-height:26px;text-align:center;border:2px solid}.y{background:var(--our);border-color:var(--our)!important;color:#fff}.n{border-color:var(--opp)!important;color:var(--opp)}.q{border-color:#a9b7ae!important;color:var(--mut);border-style:dashed!important}
+.lead{font-size:17px;max-width:46em;margin:4px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}.vc{background:var(--card);border-radius:10px;overflow:hidden;display:block;width:100%}.vc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#cfdcd3}.vc div{padding:10px 14px 14px}.vc:hover{box-shadow:0 0 0 2px var(--pitch)}.vc u{text-decoration:none;color:var(--c);font-weight:600;font-size:14px}.vc p{margin:2px 0 0;line-height:1.45;font-size:15px}
+dialog{border:0;padding:0;border-radius:14px;width:min(1080px,94vw);background:#0a120e;color:#fff}dialog::backdrop{background:#0a120ecc}.x{position:absolute;right:12px;top:10px;z-index:3;background:#0009;color:#fff;padding:4px 14px;border-radius:20px}
+@media(max-width:860px){header{height:auto;flex-wrap:wrap;gap:0 16px;padding:10px 14px 0}nav{height:44px}nav button{padding:0 10px}main{padding:14px}.two{grid-template-columns:minmax(0,1fr)}.list{position:static;max-height:210px;background:#e4ece7;border-radius:10px;padding:10px}.rev{grid-template-columns:1fr}.ev{grid-template-columns:50px 1fr}.ev>span{grid-column:1/-1}.row{grid-template-columns:44px 56px 1fr}.act{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.mt,.ev,.rev>*{transition:background .15s,box-shadow .15s}}
+</style></head><body>
+<header><h1><b id="who"></b>足球成长档案</h1><nav role="tablist"><button role="tab" data-t="m">比赛</button><button role="tab" data-t="a">要练的动作</button><button role="tab" data-t="v">好镜头</button></nav></header>
+<main id="app"></main><dialog id="dlg"><button class="x">关闭</button><div class="play"><video controls playsinline></video><div class="cap"></div></div></dialog>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),app=$('#app'),EV={};D.matches.forEach(m=>m.events.forEach(e=>EV[e.id]=[m,e]));
+$('#who').textContent=D.player;const days=m=>{const[,a,b]=m.date.split('-').map(Number);return a+' 月 '+b+' 日'},mon=x=>{const[y,a]=x.split('-').map(Number);return y+' 年 '+a+' 月'};
+function el(t,c,...k){const e=document.createElement(t);if(c)e.className=c;k.flat().forEach(x=>x!=null&&e.append(x));return e}
+function bt(c,f,...k){const b=el('button',c,...k);b.type='button';b.onclick=f;return b}
+const res=m=>{const[a,b]=m.score.split(':').map(Number);return a>b?'w':a<b?'l':''},goal=e=>e.type=='goal'||e.type=='conceded',txt=e=>e.text||D.types[e.type];
+let cur=D.matches.length-1,flt='all',tab='m';
+function load(box,id,auto){const[m,e]=EV[id],v=box.querySelector('video');v.poster='封面/'+id+'.jpg';v.src='短片/'+id+'.mp4';box.querySelector('.cap').replaceChildren(el('b','',e.at),el('span','',(box.id=='dlg'?days(m)+' 对'+m.opponent+'：':'')+txt(e)));if(auto)v.play().catch(()=>{})}
+function pop(id){const d=$('#dlg');d.showModal();load(d,id,1)}
+$('#dlg .x').onclick=()=>$('#dlg').close();$('#dlg').onclose=()=>$('#dlg video').pause();
+function vm(){const m=D.matches[cur],L=el('div','list');let last='';D.matches.map((x,i)=>[x,i]).reverse().forEach(([x,i])=>{const h=x.date.slice(0,7);if(h!=last)L.append(el('h2','',mon(last=h)));const b=bt('mt',()=>{cur=i;flt='all';show();scrollTo(0,0)},el('i',res(x),x.score),el('span','','对'+x.opponent,el('br'),el('small','',days(x))));if(i==cur)b.setAttribute('aria-current','true');L.append(b)});
+ const box=el('div','play');box.append(Object.assign(document.createElement('video'),{controls:true,playsInline:true,preload:'none'}),el('div','cap'));
+ const go=(id,a=1)=>{load(box,id,a);document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e==id));if(a&&box.getBoundingClientRect().top<60)scrollTo({top:box.getBoundingClientRect().top+scrollY-76,behavior:'smooth'})};
+ const mx=Math.max(1,...m.events.map(e=>e.t))+60,tl=el('div','tl');m.events.forEach(e=>{const b=bt((goal(e)?'g ':'')+e.type,()=>go(e.id),goal(e)?(e.type=='goal'?'进':'失'):'');b.style.left=e.t/mx*100+'%';b.dataset.e=e.id;b.title=e.at+' '+txt(e);b.setAttribute('aria-label',b.title);tl.append(b)});
+ const card=(c,t,q)=>q.id?bt('r '+c,()=>go(q.id),el('h3','',t),el('p','',q.text),el('em','','▶ 看录像 '+EV[q.id][1].at)):el('div',c,el('h3','',t),el('p','',q.text));
+ const rev=el('div','rev',card('goal','做得好',m.good),card('ball','下次练这个',m.train),el('div','defend',el('h3','','问孩子'),el('p','','“'+m.ask+'”')));
+ const ch=el('div','chips'),ul=el('div'),ok=(e,k)=>k=='all'||(k=='g'?goal(e):e.type==k);[['all','全部'],['g','进球和失球'],['defend','防守'],['ball','拿球传球'],['move','跑位沟通']].forEach(([k,n])=>{const c=m.events.filter(e=>ok(e,k)).length;if(!c)return;const b=bt('',()=>{flt=k;draw()},n+' '+c);b.dataset.k=k;ch.append(b)});
+ function draw(){ch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==flt));ul.replaceChildren(...m.events.filter(e=>ok(e,flt)).map(e=>{const b=bt('ev '+e.type,()=>go(e.id),el('b','',e.at),el('u','',D.types[e.type]),el('span','',txt(e),e.result?el('small','',e.result):null));b.dataset.e=e.id;return b}))}
+ draw();app.replaceChildren(el('div','two',L,el('div','',el('div','head',el('strong','',m.score),el('h2','',D.team+' 对 '+m.opponent),el('span','',days(m))),box,tl,rev,ch,ul,m.note?el('p','note',m.note):null,el('p','note','时间是录像里的位置。孩子不在画面里的时候看不到，所以这不是全场统计。'))));const f=m.good.id||(m.events[0]||{}).id;if(f)go(f,0)}
+function va(){const w=el('div','',el('p','lead','每个圆点是一次机会，点一下就看那一段。绿色打勾是做到了，红色是没做到，虚线是看不清。'));D.actions.forEach(a=>{const s=el('section','act',el('h2','',a.name),el('p','',a.say?'口诀：“'+a.say+'”':''));[...new Set(a.tries.map(x=>x.month))].sort().forEach(mo=>{const t=a.tries.filter(x=>x.month==mo),y=t.filter(x=>x.ok===true).length,n=t.filter(x=>x.ok===true||x.ok===false).length;s.append(el('div','row',el('span','',Number(mo.slice(5))+' 月'),el('b','',n?y+'/'+n:'没有'),el('div','dots',t.map(x=>{const[m,e]=EV[x.id],b=bt(x.ok===true?'y':x.ok===false?'n':'q',()=>pop(x.id),x.ok===true?'✓':x.ok===false?'✕':'?');b.title=days(m)+' '+e.at+'：'+txt(e);b.setAttribute('aria-label',(x.ok===true?'做到':x.ok===false?'没做到':'看不清')+'，'+b.title);return b}))))});w.append(s)});w.append(el('p','note','每场用同一种数法，月份之间才能比。次数少的时候，差一两次很正常。'));app.replaceChildren(w)}
+function vv(){const A=D.matches.slice().reverse().flatMap(m=>m.events.filter(e=>e.best).map(e=>[m,e]));app.replaceChildren(el('p','lead','进球和最好的表现，共 '+A.length+' 段。大画面的文件在“好镜头”文件夹里。发到网上以前，先打码。'),el('div','grid',A.map(([m,e])=>{const i=new Image();i.loading='lazy';i.alt='';i.src='封面/'+e.id+'.jpg';return bt('vc '+e.type,()=>pop(e.id),i,el('div','',el('u','',D.types[e.type]),' ',el('span','note',days(m)+' 对'+m.opponent+' '+e.at),el('p','',txt(e))))})))}
+function show(){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==tab));({m:vm,a:va,v:vv})[tab]()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show();scrollTo(0,0)});show();
+</script></body></html>
